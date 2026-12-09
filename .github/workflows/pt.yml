@@ -1,0 +1,15 @@
+name: pt
+on: workflow_dispatch
+permissions: {contents: write}
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          grep -q 'padding-top:34px' index.html || sed -i 's#</head>#<style>body{padding-top:34px!important}</style></head>#' index.html
+          git config user.name bot
+          git config user.email bot@example.com
+          git add -A
+          git commit -m pt || true
+          git push
