@@ -1,0 +1,16 @@
+name: name1
+on: workflow_dispatch
+permissions: {contents: write}
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo 'aW1wb3J0IGlvLCByZQp0ID0gaW8ub3BlbignaW5kZXguaHRtbCcsIGVuY29kaW5nPSd1dGYtOCcpLnJlYWQoKQpuID0gdC5yZXBsYWNlKCfZhNmK2YTZiScsICfYs9mE2YXZiScpCnByaW50KCdjaGFuZ2VkJywgbiAhPSB0LCBuLmNvdW50KCfYs9mE2YXZiScpKQppby5vcGVuKCdpbmRleC5odG1sJywndycsZW5jb2Rpbmc9J3V0Zi04Jykud3JpdGUobikK' | base64 -d > /tmp/n.py
+          python3 /tmp/n.py
+          git config user.name bot
+          git config user.email bot@example.com
+          git add -A
+          git commit -m name1 || true
+          git push
